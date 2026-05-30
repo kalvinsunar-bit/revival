@@ -5,6 +5,7 @@ import 'screens/live_screen.dart';
 import 'screens/sermons_screen.dart';
 import 'screens/give_screen.dart';
 import 'screens/about_screen.dart';
+import 'screens/notifications_screen.dart';
 
 void main() {
   runApp(const RevivalTVApp());
@@ -39,6 +40,7 @@ class _MainNavigatorState extends State<MainNavigator> {
     LiveScreen(),
     SermonsScreen(),
     GiveScreen(),
+    NotificationsScreen(),
     AboutScreen(),
   ];
 
@@ -76,6 +78,11 @@ class _MainNavigatorState extends State<MainNavigator> {
               icon: Icon(Icons.favorite_outline),
               activeIcon: Icon(Icons.favorite),
               label: 'Give',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.notifications_outlined),
+              activeIcon: Icon(Icons.notifications),
+              label: 'Alerts',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.info_outline),
