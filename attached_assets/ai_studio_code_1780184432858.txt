@@ -1,0 +1,117 @@
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  void _launchURL(String url) async {
+    if (!await launchUrl(Uri.parse(url))) throw 'Could not launch $url';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('REVIVAL TV')),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // 1. Hero Banner for Live Broadcast
+            Container(
+              height: 250,
+              width: double.infinity,
+              decoration: const BoxDecoration(
+                image: DecorationImage(
+                  image: NetworkImage('https://images.unsplash.com/photo-1510519133418-6936ad252415'),
+                  fit: BoxFit.cover,
+                  colorFilter: ColorFilter.mode(Colors.black45, BlendMode.darken),
+                ),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.circle, color: Colors.red, size: 12),
+                      SizedBox(width: 8),
+                      Text("LIVE NOW", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                    ],
+                  ),
+                  const Text("Sunday Morning Revival", style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 10),
+                  ElevatedButton.icon(
+                    onPressed: () => print("Play Live Stream"),
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text("WATCH LIVE"),
+                    style: ElevatedButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.secondary),
+                  ),
+                ],
+              ),
+            ),
+
+            // 2. Featured Sermons
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text("Featured Sermons", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    height: 180,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: [
+                        _sermonCard("The Power of Faith", "Pastor John Doe"),
+                        _sermonCard("Walking in Spirit", "Evang. Sarah Smith"),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // 3. Contact Section
+            Container(
+              padding: const EdgeInsets.all(20),
+              color: Theme.of(context).colorScheme.surface,
+              child: Column(
+                children: [
+                  const Text("Connect With Us", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 15),
+                  Wrap(
+                    spacing: 20,
+                    children: [
+                      IconButton(icon: const FaIcon(FontAwesomeIcons.whatsapp, color: Colors.green), onPressed: () => _launchURL("https://wa.me/123456789")),
+                      IconButton(icon: const FaIcon(FontAwesomeIcons.facebook, color: Colors.blue), onPressed: () => _launchURL("https://facebook.com/revivaltv")),
+                      IconButton(icon: const FaIcon(FontAwesomeIcons.youtube, color: Colors.red), onPressed: () => _launchURL("https://youtube.com/revivaltv")),
+                      IconButton(icon: const FaIcon(FontAwesomeIcons.tiktok), onPressed: () => _launchURL("https://tiktok.com/@revivaltv")),
+                      IconButton(icon: const Icon(Icons.language), onPressed: () => _launchURL("https://revivaltv.org")),
+                    ],
+                  ),
+                ],
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _sermonCard(String title, String speaker) {
+    return Container(
+      width: 160,
+      margin: const EdgeInsets.only(right: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(height: 100, decoration: BoxDecoration(color: Colors.grey[300], borderRadius: BorderRadius.circular(8))),
+          const SizedBox(height: 5),
+          Text(title, style: const TextStyle(fontWeight: FontWeight.bold), maxLines: 1),
+          Text(speaker, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+        ],
+      ),
+    );
+  }
+}
