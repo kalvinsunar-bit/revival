@@ -43,25 +43,25 @@ class HomeScreen extends StatelessWidget {
   Widget _buildHeroBanner(BuildContext context) {
     return Stack(
       children: [
-        Container(
+        SizedBox(
           height: 300,
           width: double.infinity,
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: NetworkImage(
-                'https://images.unsplash.com/photo-1510519133418-6936ad252415?w=800',
-              ),
-              fit: BoxFit.cover,
-            ),
+          child: Image.asset(
+            'assets/images/live_banner.jpg',
+            fit: BoxFit.cover,
+            alignment: const Alignment(-0.5, 0.2),
           ),
+        ),
+        Positioned.fill(
           child: Container(
+            height: 300,
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Colors.black.withOpacity(0.3),
-                  Colors.black.withOpacity(0.8),
+                  Colors.black.withOpacity(0.1),
+                  Colors.black.withOpacity(0.65),
                 ],
               ),
             ),
