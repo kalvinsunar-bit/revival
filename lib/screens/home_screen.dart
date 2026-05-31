@@ -139,12 +139,12 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const Text(
-                  'Pastor John Doe',
+                  'Pastor Paloos Laal',
                   style: TextStyle(color: Colors.white70, fontSize: 14),
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
-                  onPressed: () => _launchURL('https://youtube.com/revivaltv'),
+                  onPressed: () => _launchURL('https://youtube.com/@revivaltv.official?si=z_d5FMgHyNRC8KjY'),
                   icon: const Icon(Icons.play_circle_filled, size: 20),
                   label: const Text('WATCH LIVE', style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
