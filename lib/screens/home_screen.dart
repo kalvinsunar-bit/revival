@@ -191,11 +191,48 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildFeaturedSermons(BuildContext context) {
+    const channelUrl = 'https://youtube.com/@revivaltv.official?si=z_d5FMgHyNRC8KjY';
     final sermons = [
-      {'title': 'The Power of Faith', 'speaker': 'Pastor John Doe', 'duration': '52 min', 'thumb': 'https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400'},
-      {'title': 'Walking in Spirit', 'speaker': 'Evang. Sarah Smith', 'duration': '41 min', 'thumb': 'https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=400'},
-      {'title': 'Grace Unmeasured', 'speaker': 'Pastor John Doe', 'duration': '38 min', 'thumb': 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=400'},
-      {'title': 'Rivers of Life', 'speaker': 'Bro. Michael Lee', 'duration': '45 min', 'thumb': 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=400'},
+      {
+        'title': 'ایمان کی طاقت',
+        'subtitle': 'The Power of Faith',
+        'speaker': 'Pastor Paloos Laal',
+        'duration': '52 min',
+        'thumb': 'https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400',
+        'url': 'https://www.youtube.com/results?search_query=revival+tv+urdu+sermon+iman+ki+taqat',
+      },
+      {
+        'title': 'روح القدس میں چلنا',
+        'subtitle': 'Walking in the Spirit',
+        'speaker': 'Pastor Paloos Laal',
+        'duration': '41 min',
+        'thumb': 'https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=400',
+        'url': 'https://www.youtube.com/results?search_query=revival+tv+urdu+rooh+ul+qudas',
+      },
+      {
+        'title': 'خدا کا فضل',
+        'subtitle': 'Grace of God',
+        'speaker': 'Pastor Paloos Laal',
+        'duration': '38 min',
+        'thumb': 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=400',
+        'url': 'https://www.youtube.com/results?search_query=revival+tv+urdu+khuda+ka+fazal',
+      },
+      {
+        'title': 'زندگی کا پانی',
+        'subtitle': 'Water of Life',
+        'speaker': 'Pastor Paloos Laal',
+        'duration': '45 min',
+        'thumb': 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=400',
+        'url': 'https://www.youtube.com/results?search_query=revival+tv+urdu+zindagi+ka+pani',
+      },
+      {
+        'title': 'احیا کی آگ',
+        'subtitle': 'Fire of Revival',
+        'speaker': 'Pastor Paloos Laal',
+        'duration': '60 min',
+        'thumb': 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400',
+        'url': 'https://www.youtube.com/results?search_query=revival+tv+urdu+ahya',
+      },
     ];
 
     return Padding(
@@ -206,19 +243,28 @@ class HomeScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Featured Sermons',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+              const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'نمایاں واعظ',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+                  ),
+                  Text(
+                    'Featured Sermons',
+                    style: TextStyle(fontSize: 12, color: Colors.white38),
+                  ),
+                ],
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () => _launchURL(channelUrl),
                 child: const Text('See All', style: TextStyle(color: AppTheme.secondaryColor)),
               ),
             ],
           ),
           const SizedBox(height: 10),
           SizedBox(
-            height: 200,
+            height: 210,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               itemCount: sermons.length,
@@ -226,9 +272,11 @@ class HomeScreen extends StatelessWidget {
                 final s = sermons[index];
                 return SermonCard(
                   title: s['title']!,
+                  subtitle: s['subtitle']!,
                   speaker: s['speaker']!,
                   duration: s['duration']!,
                   thumbnailUrl: s['thumb']!,
+                  youtubeUrl: s['url']!,
                 );
               },
             ),
