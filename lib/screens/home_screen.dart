@@ -188,19 +188,9 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 const Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '۲۴/۷ دعا لائن',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
-                        textDirection: TextDirection.rtl,
-                      ),
-                      Text(
-                        '24/7 PRAYER LINE',
-                        style: TextStyle(color: Color(0xFF2ECC71), fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 1.5),
-                      ),
-                    ],
+                  child: Text(
+                    '24/7 PRAYER LINE',
+                    style: TextStyle(color: Color(0xFF2ECC71), fontSize: 20, fontWeight: FontWeight.w900, letterSpacing: 2),
                   ),
                 ),
                 Container(
@@ -220,13 +210,13 @@ class HomeScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 10),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 10),
+              padding: const EdgeInsets.symmetric(vertical: 7),
               decoration: BoxDecoration(
                 color: Colors.black.withOpacity(0.25),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(8),
               ),
               child: const Column(
                 children: [
@@ -234,60 +224,60 @@ class HomeScreen extends StatelessWidget {
                     '+92 304 447 2003',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 24,
+                      fontSize: 17,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1.5,
+                      letterSpacing: 1.2,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: 2),
+                  SizedBox(height: 1),
                   Text(
-                    'ابھی کال کریں — We pray with you anytime',
-                    style: TextStyle(color: Colors.white54, fontSize: 11),
+                    'We pray with you anytime',
+                    style: TextStyle(color: Colors.white54, fontSize: 10),
                     textAlign: TextAlign.center,
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(
                   child: GestureDetector(
                     onTap: () => _launchURL('https://wa.me/923044472003?text=السلام علیکم! میں دعا کی درخواست کرنا چاہتا ہوں۔'),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(
                         color: const Color(0xFF25D366),
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.chat, color: Colors.white, size: 18),
-                          SizedBox(width: 6),
-                          Text('WhatsApp', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
+                          Icon(Icons.chat, color: Colors.white, size: 15),
+                          SizedBox(width: 5),
+                          Text('WhatsApp', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
                         ],
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 8),
                 Expanded(
                   child: GestureDetector(
                     onTap: () => _launchURL('tel:+923044472003'),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(
                         color: const Color(0xFF2ECC71),
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.call, color: Colors.white, size: 18),
-                          SizedBox(width: 6),
-                          Text('Call Now', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
+                          Icon(Icons.call, color: Colors.white, size: 15),
+                          SizedBox(width: 5),
+                          Text('Call Now', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
                         ],
                       ),
                     ),
