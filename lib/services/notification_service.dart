@@ -1,6 +1,7 @@
 import 'dart:js_interop';
 import 'package:flutter/foundation.dart';
 import 'package:web/web.dart' as web;
+import '../data/urdu_verses.dart';
 
 class NotificationService {
   static NotificationService? _instance;
@@ -57,10 +58,11 @@ class NotificationService {
     );
   }
 
-  void sendDailyVerse(String verse, String reference) {
+  void sendDailyVerse([String? verse, String? reference]) {
+    final v = UrduVerses.getTodaysVerse();
     showNotification(
-      title: '📖 Verse of the Day',
-      body: '"$verse" — $reference',
+      title: '📖 آج کی آیت — Verse of the Day',
+      body: '"${v.text}" — ${v.referenceUrdu}',
     );
   }
 

@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../widgets/sermon_card.dart';
 import '../widgets/live_badge.dart';
 import '../services/notification_service.dart';
+import '../data/urdu_verses.dart';
 import 'notifications_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -303,6 +304,10 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildVerseOfDay(BuildContext context) {
+    final verse = UrduVerses.getTodaysVerse();
+    final now = DateTime.now();
+    final dayLabel = '${now.day}/${now.month}/${now.year}';
+
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(20),
@@ -319,34 +324,74 @@ class HomeScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Icon(Icons.auto_stories, color: AppTheme.accentColor, size: 18),
-              const SizedBox(width: 8),
-              Text(
-                'VERSE OF THE DAY',
-                style: TextStyle(
-                  color: AppTheme.accentColor,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5,
-                ),
+              Row(
+                children: [
+                  const Icon(Icons.auto_stories, color: AppTheme.accentColor, size: 18),
+                  const SizedBox(width: 8),
+                  Text(
+                    'آج کی آیت',
+                    style: TextStyle(
+                      color: AppTheme.accentColor,
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  const Icon(Icons.calendar_today, color: Colors.white38, size: 12),
+                  const SizedBox(width: 4),
+                  Text(
+                    dayLabel,
+                    style: const TextStyle(color: Colors.white38, fontSize: 11),
+                  ),
+                ],
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          const Text(
-            '"For God so loved the world that He gave His one and only Son, that whoever believes in Him shall not perish but have eternal life."',
+          const SizedBox(height: 4),
+          Text(
+            'VERSE OF THE DAY • URDU',
             style: TextStyle(
-              color: Colors.white,
-              fontSize: 15,
-              fontStyle: FontStyle.italic,
-              height: 1.6,
+              color: AppTheme.accentColor.withOpacity(0.6),
+              fontSize: 10,
+              letterSpacing: 1.5,
             ),
           ),
-          const SizedBox(height: 8),
-          const Text(
-            '— John 3:16',
-            style: TextStyle(color: Colors.white54, fontSize: 13, fontWeight: FontWeight.bold),
+          const SizedBox(height: 14),
+          Text(
+            '\u201c${verse.text}\u201d',
+            textDirection: TextDirection.rtl,
+            textAlign: TextAlign.right,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 16,
+              height: 2.0,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                '— ${verse.referenceUrdu}',
+                textDirection: TextDirection.rtl,
+                style: const TextStyle(
+                  color: AppTheme.accentColor,
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                verse.reference,
+                style: const TextStyle(color: Colors.white38, fontSize: 12),
+              ),
+            ],
           ),
         ],
       ),
