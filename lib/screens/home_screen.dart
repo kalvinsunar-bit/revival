@@ -6,6 +6,7 @@ import '../widgets/sermon_card.dart';
 import '../widgets/live_badge.dart';
 import '../services/notification_service.dart';
 import '../data/urdu_verses.dart';
+import '../data/geets_data.dart';
 import 'notifications_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -30,6 +31,7 @@ class HomeScreen extends StatelessWidget {
             _buildFeaturedSermons(context),
             _buildUpcomingEvents(context),
             _buildVerseOfDay(context),
+            _buildGeetsPreview(context),
             _buildConnectSection(context),
             const SizedBox(height: 20),
           ],
@@ -395,6 +397,145 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildGeetsPreview(BuildContext context) {
+    final featured = GeetsData.allGeets.take(4).toList();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Row(
+                children: [
+                  Icon(Icons.music_note, color: AppTheme.accentColor, size: 20),
+                  SizedBox(width: 8),
+                  Text(
+                    'اردو گیت',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+                  ),
+                ],
+              ),
+              TextButton(
+                onPressed: () {},
+                child: const Text('See All', style: TextStyle(color: AppTheme.secondaryColor)),
+              ),
+            ],
+          ),
+          const Text(
+            'Urdu Christian Geets',
+            style: TextStyle(color: Colors.white38, fontSize: 12),
+          ),
+          const SizedBox(height: 12),
+          ...featured.map((g) => _buildMiniGeetTile(g)),
+          const SizedBox(height: 8),
+          _buildArtistChips(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMiniGeetTile(Geet g) {
+    return GestureDetector(
+      onTap: () => _launchURL(g.youtubeUrl),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: AppTheme.cardColor,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.network(
+                    g.thumbnailUrl,
+                    width: 72,
+                    height: 50,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Container(
+                      width: 72, height: 50,
+                      color: AppTheme.surfaceColor,
+                      child: const Icon(Icons.music_note, color: Colors.white24, size: 20),
+                    ),
+                  ),
+                ),
+                const Positioned.fill(
+                  child: Center(
+                    child: Icon(Icons.play_circle_filled, color: Colors.white70, size: 22),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    g.titleUrdu,
+                    textDirection: TextDirection.rtl,
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(g.artistUrdu, textDirection: TextDirection.rtl, style: const TextStyle(color: AppTheme.accentColor, fontSize: 12)),
+                ],
+              ),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(g.duration, style: const TextStyle(color: Colors.white38, fontSize: 11)),
+                const SizedBox(height: 4),
+                const FaIcon(FontAwesomeIcons.youtube, color: Colors.red, size: 14),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildArtistChips() {
+    final artists = GeetsData.artists;
+    return Row(
+      children: artists.map((a) => Expanded(
+        child: GestureDetector(
+          onTap: () => _launchURL(a.channelUrl),
+          child: Container(
+            margin: EdgeInsets.only(right: artists.indexOf(a) < artists.length - 1 ? 8 : 0),
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [AppTheme.cardColor, AppTheme.surfaceColor],
+              ),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppTheme.accentColor.withOpacity(0.2)),
+            ),
+            child: Column(
+              children: [
+                const Icon(Icons.person, color: AppTheme.accentColor, size: 18),
+                const SizedBox(height: 4),
+                Text(
+                  a.nameUrdu,
+                  textDirection: TextDirection.rtl,
+                  style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+      )).toList(),
     );
   }
 

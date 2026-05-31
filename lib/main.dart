@@ -3,6 +3,7 @@ import 'theme/app_theme.dart';
 import 'screens/home_screen.dart';
 import 'screens/live_screen.dart';
 import 'screens/sermons_screen.dart';
+import 'screens/geets_screen.dart';
 import 'screens/give_screen.dart';
 import 'screens/about_screen.dart';
 import 'screens/notifications_screen.dart';
@@ -39,6 +40,7 @@ class _MainNavigatorState extends State<MainNavigator> {
     HomeScreen(),
     LiveScreen(),
     SermonsScreen(),
+    GeetsScreen(),
     GiveScreen(),
     NotificationsScreen(),
     AboutScreen(),
@@ -73,6 +75,11 @@ class _MainNavigatorState extends State<MainNavigator> {
               icon: Icon(Icons.video_library_outlined),
               activeIcon: Icon(Icons.video_library),
               label: 'Sermons',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.music_note_outlined),
+              activeIcon: Icon(Icons.music_note),
+              label: 'Geets',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.favorite_outline),
